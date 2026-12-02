@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /clinica/
-Disallow: /sistema/
-Sitemap: https://www.seudominio.com.br/clinica/sitemap.xml
