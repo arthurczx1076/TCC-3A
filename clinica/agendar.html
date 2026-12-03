@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar consulta | The Vitality Clinic</title>
+<meta name="description" content="Solicite online uma consulta de nutrição, fisioterapia, cardiologia ou massoterapia na The Vitality Clinic, em São Paulo.">
+<meta name="theme-color" content="#000080">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="The Vitality Clinic">
+<meta property="og:title" content="Agendar consulta | The Vitality Clinic">
+<meta property="og:description" content="Solicite online uma consulta de nutrição, fisioterapia, cardiologia ou massoterapia na The Vitality Clinic, em São Paulo.">
+<meta property="og:image" content="https://www.seudominio.com.br/clinica/assets/og-imagem.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/mulish-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progresso" aria-hidden="true"></div>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="The Vitality Clinic, página inicial"><img src="assets/logo.webp" alt="The Vitality Clinic" width="440" height="234"></a>
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <div class="sub">
+      <a href="nutricao.html">Nutrição</a>
+      <div class="sub-lista">
+        <a href="nutricao.html#nutricao-nutricionista">Nutricionista</a>
+        <a href="nutricao.html#nutricao-tecnico">Técnico em Nutrição e Dietética</a>
+        <a href="nutricao.html#nutricao-nutrologo">Nutrólogo</a>
+      </div>
+    </div>
+    <a href="fisioterapia.html">Fisioterapia</a>
+    <a href="cardiologia.html">Cardiologia</a>
+    <a href="massoterapia.html">Massoterapia</a>
+    <a href="index.html#equipe">Equipe</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="../index.html">Gestão</a>
+    <a class="btn btn-sm ativo" href="agendar.html">Agendar</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="phero phero-curto"><div class="phero-in"><p class="selo">Agendamento</p><h1>Solicite a sua <em>consulta.</em></h1><p>Indique a especialidade, a data e o período de preferência. A recepção retorna em até 1 dia útil para confirmar o horário.</p></div></section>
+<section class="sec">
+  <div class="ag">
+    <form class="form" id="form-ag" novalidate>
+      <div class="campo">
+        <label for="ag-esp">Especialidade *</label>
+        <select id="ag-esp" name="esp" required>
+          <option value="">Selecione</option>
+          <option value="nutricionista">Nutrição: nutricionista</option>
+          <option value="nutrologo">Nutrição: nutrólogo (médico)</option>
+          <option value="fisioterapia">Fisioterapia</option>
+          <option value="cardiologia">Cardiologia</option>
+          <option value="massoterapia">Massoterapia</option>
+        </select>
+      </div>
+      <fieldset class="campo">
+        <legend>Tipo *</legend>
+        <div class="opcoes"><label><input type="radio" name="tipo" value="Consulta" checked> Primeira consulta</label><label><input type="radio" name="tipo" value="Retorno"> Retorno</label></div>
+      </fieldset>
+      <div class="linha">
+        <div class="campo"><label for="ag-data">Data de preferência *</label><input id="ag-data" name="data" type="date" required></div>
+        <fieldset class="campo">
+          <legend>Período *</legend>
+          <div class="opcoes"><label><input type="radio" name="periodo" value="Manhã" required> Manhã</label><label><input type="radio" name="periodo" value="Tarde"> Tarde</label></div>
+        </fieldset>
+      </div>
+      <div class="campo"><label for="ag-nome">Nome completo *</label><input id="ag-nome" name="nome" autocomplete="name" required maxlength="80"></div>
+      <div class="linha">
+        <div class="campo"><label for="ag-tel">Telefone ou WhatsApp *</label><input id="ag-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></div>
+        <div class="campo"><label for="ag-email">E-mail</label><input id="ag-email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="campo"><label for="ag-msg">Observações</label><textarea id="ag-msg" name="msg" rows="3" maxlength="400" aria-describedby="ag-msg-d"></textarea><small id="ag-msg-d">Ex.: melhor horário para contato. Não é preciso descrever sintomas ou exames aqui.</small></div>
+      <div class="hp" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
+      <label class="aceite"><input type="checkbox" name="aceite" required> Concordo com o uso destes dados para o contato sobre o agendamento, conforme a <a href="privacidade.html" target="_blank">Política de privacidade</a>. *</label>
+      <p class="erro" role="alert" id="ag-erro" hidden></p>
+      <button class="btn" type="submit">Enviar solicitação</button>
+    </form>
+    <form class="form" id="ag-cod" hidden novalidate>
+      <h2>Confirme o seu telefone</h2>
+      <p>Enviamos um código de 6 dígitos por SMS para <b id="ag-tel-m"></b>. Ele vale por 10 minutos.</p>
+      <div class="campo"><label for="ag-c">Código</label><input id="ag-c" name="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" class="cod" placeholder="000000" required></div>
+      <p class="nota" data-demo hidden>Demonstração: sem um serviço de SMS, o código aparece aqui: <b id="ag-c-demo"></b></p>
+      <p class="erro" role="alert" id="ag-c-erro" hidden></p>
+      <div class="acoes"><button class="btn" type="submit">Confirmar e enviar</button><button class="btn btn-ghost" type="button" id="ag-voltar">Corrigir dados</button></div>
+      <button class="link" type="button" id="ag-reenviar">Reenviar código</button>
+    </form>
+    <div class="ok" id="ag-ok" hidden tabindex="-1">
+      <h2>Solicitação enviada</h2>
+      <p>Protocolo <b id="ag-prot"></b>. A recepção vai entrar em contato pelo telefone informado para confirmar o horário.</p>
+      <p data-demo hidden class="nota">Demonstração: a solicitação foi gravada no banco de dados e já aparece no ClinGest em <b>Atendimento › Solicitações do site</b>.</p>
+      <a class="btn btn-ghost" href="index.html">Voltar ao início</a>
+    </div>
+    <div class="ag-info">
+      <h2>Antes de enviar</h2>
+      <ul class="check"><li>Atendimento particular, com recibo para reembolso.</li><li>Pix, débito ou crédito.</li><li>Remarcação com 24 horas de antecedência.</li></ul>
+      <h2>Prefere falar com a recepção?</h2>
+      <p>Telefone: <span data-d="telefone"></span><br>E-mail: <span data-d="email"></span></p>
+      <p data-d="horariosHtml"></p>
+      <p class="nota">Sintomas graves ou emergência: procure um pronto-atendimento ou ligue 192.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="rodape">
+  <div class="rod-in">
+    <div class="rod-marca">
+      <img src="assets/logo.webp" alt="The Vitality Clinic" width="440" height="234" loading="lazy">
+      <p>Nutrição clínica e esportiva em São Paulo, com fisioterapia, cardiologia e massoterapia.</p>
+    </div>
+    <div>
+      <h2>Contato</h2>
+      <ul class="rod-lista">
+        <li data-d="enderecoCompleto"></li>
+        <li>Telefone: <span data-d="telefone"></span></li>
+        <li>E-mail: <span data-d="email"></span></li>
+        <li data-d="horariosTexto"></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Responsáveis técnicos</h2>
+      <ul class="rod-lista" data-legal></ul>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul class="rod-lista">
+        <li><a href="agendar.html">Agendar consulta</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
+        <li><a href="../index.html">Acesso da equipe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rod-base">
+    <p><span data-d="razaoSocial"></span> · CNPJ <span data-d="cnpj"></span></p>
+    <p>As informações deste site não substituem a consulta com um profissional de saúde. Em caso de emergência, ligue 192 (SAMU).</p>
+    <p class="rod-demo" data-demo hidden>Nomes, registros profissionais, CNPJ e contatos são demonstrativos (projeto de TCC).</p>
+  </div>
+</footer>
+<script src="dados.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "clingest",
+  "private": true,
+  "type": "module",
+  "description": "ClinGest (sistema de gestão de clínicas) e site da The Vitality Clinic, com back-end em funções da Vercel e banco MongoDB.",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/servidor-local.mjs",
+    "verificar": "node --env-file-if-exists=.env scripts/verificar-banco.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}
